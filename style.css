@@ -1,0 +1,437 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  background-color: #f3f5f9;
+  color: #1f2937;
+  word-break: keep-all;
+}
+
+/* 상단바 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background-color: #071a33;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 12px rgba(7, 26, 51, 0.25);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav a {
+  color: #d7e3f8;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active-nav {
+  background-color: #1f6feb;
+  color: #ffffff;
+}
+
+/* 전체 레이아웃 */
+.container {
+  width: 84%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-section {
+  display: none;
+  padding: 45px 0;
+  min-height: 75vh;
+}
+
+.active-section {
+  display: block;
+}
+
+/* 홈 화면 */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background-color: #ffffff;
+  padding: 45px;
+  border-radius: 20px;
+  border: 1px solid #dce3ef;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.profile-img {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #d7e3f8;
+  background-color: #eef4ff;
+  flex-shrink: 0;
+}
+
+.hero-text {
+  padding: 0;
+  background-color: transparent;
+}
+
+.hero-text h1 {
+  font-size: 36px;
+  margin-bottom: 18px;
+  color: #071a33;
+}
+
+.hero-text p {
+  line-height: 1.8;
+  font-size: 18px;
+  color: #334155;
+}
+
+/* 페이지 제목 */
+.page-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #071a33;
+}
+
+.page-desc {
+  color: #526174;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* 카드 배열 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* 게임 카드 / 추천 카드 */
+.game-card,
+.recommend-card {
+  background-color: #ffffff;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #dce3ef;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  transition: 0.2s;
+}
+
+.game-card:hover,
+.recommend-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(31, 111, 235, 0.16);
+}
+
+.game-card h3,
+.recommend-card h3 {
+  margin-top: 0;
+  color: #071a33;
+  line-height: 1.4;
+}
+
+.game-card p,
+.recommend-card p {
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* 스팀 이미지 */
+.game-img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: block;
+  background-color: #071a33;
+}
+
+/* 장르 태그 */
+.tag {
+  display: inline-block;
+  background-color: #e8f1ff;
+  color: #1f6feb;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 비어있는 박스 */
+.empty-box {
+  background-color: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  border: 1px solid #dce3ef;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  text-align: center;
+  color: #526174;
+}
+
+/* 추천 페이지 */
+.recommend-section {
+  margin-bottom: 45px;
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #dce3ef;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+
+.recommend-title {
+  font-size: 24px;
+  color: #071a33;
+  margin-bottom: 8px;
+  padding-left: 12px;
+  border-left: 5px solid #1f6feb;
+  line-height: 1.4;
+}
+
+.recommend-desc {
+  color: #526174;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  padding-left: 17px;
+}
+
+/* 강조 텍스트 */
+strong {
+  color: #1f6feb;
+}
+
+/* 아이패드 / 태블릿 화면 */
+@media (max-width: 1024px) {
+  .container {
+    width: 90%;
+  }
+
+  .header {
+    padding: 16px 5%;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    gap: 30px;
+    padding: 36px;
+  }
+
+  .profile-img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .hero-text p {
+    font-size: 17px;
+  }
+}
+
+/* 휴대폰 화면 */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .logo {
+    text-align: center;
+    font-size: 20px;
+  }
+
+  .nav {
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .nav::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .nav::-webkit-scrollbar-thumb {
+    background-color: #1f6feb;
+    border-radius: 10px;
+  }
+
+  .nav a {
+    font-size: 14px;
+    padding: 9px 12px;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .page-section {
+    padding: 28px 0;
+    min-height: 70vh;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 22px;
+    gap: 24px;
+  }
+
+  .profile-img {
+    width: 170px;
+    height: 170px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .page-desc {
+    font-size: 15px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .game-card,
+  .recommend-card {
+    padding: 20px;
+  }
+
+  .recommend-section {
+    padding: 22px;
+    margin-bottom: 32px;
+  }
+
+  .recommend-title {
+    font-size: 21px;
+  }
+
+  .recommend-desc {
+    padding-left: 12px;
+    font-size: 15px;
+  }
+}
+
+/* 작은 휴대폰 화면 */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .nav a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  .page-section {
+    padding: 22px 0;
+  }
+
+  .hero {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .profile-img {
+    width: 145px;
+    height: 145px;
+  }
+
+  .hero-text h1 {
+    font-size: 25px;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+  }
+
+  .page-title {
+    font-size: 25px;
+  }
+
+  .game-card,
+  .recommend-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .game-card h3,
+  .recommend-card h3 {
+    font-size: 18px;
+  }
+
+  .game-card p,
+  .recommend-card p {
+    font-size: 14px;
+  }
+
+  .tag {
+    font-size: 12px;
+  }
+
+  .recommend-section {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .recommend-title {
+    font-size: 19px;
+  }
+}
